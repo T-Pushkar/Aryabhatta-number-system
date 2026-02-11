@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digit Calculator</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9933, #ffd54f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Glass card */
+.container {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    width: 340px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    animation: fadeIn 0.8s ease;
+}
+
+.om {
+    font-size: 70px;
+    color: #d35400;
+}
+
+h2 {
+    margin: 10px 0;
+}
+
+.credit {
+    font-size: 13px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #ff9933;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 26px;
+    font-weight: bold;
+    color: #2c3e50;
+    min-height: 30px;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(10px);}
+    to {opacity:1; transform:translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="om">ॐ</div>
+
+<h2>संख्या से अक्षर</h2>
+
+<div class="credit">
+यह पद्धति आचार्य आर्यभट्ट द्वारा रचित संख्याओं की गणना पद्धति पर आधारित है
+</div>
+
+<input type="number" id="num" placeholder="संख्या लिखें">
+<br>
+
+<button onclick="convert()">Convert</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+
+function playSound(){
+let audio = new Audio("https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg");
+audio.play();
+}
+
+function typeResult(text){
+let i = 0;
+document.getElementById("result").innerHTML = "";
+function typing(){
+if(i < text.length){
+document.getElementById("result").innerHTML += text.charAt(i);
+i++;
+setTimeout(typing, 60);
+}
+}
+typing();
+}
+
+let baseDigit = {
+1:"क",2:"ख",3:"ग",4:"घ",5:"ङ",
+6:"च",7:"छ",8:"ज",9:"झ"
+};
+
+let tensMap = {
+20:"न",
+30:"य",
+40:"र",
+50:"ल",
+60:"व",
+70:"श",
+80:"ष",
+90:"स"
+};
+
+let special = {
+15:"ण",
+10:"ञ"
+};
+
+function convert(){
+
+playSound();
+
+let num = Number(document.getElementById("num").value);
+let result = "";
+
+// हजार
+if(num >= 1000){
+let d = Math.floor(num/1000);
+result += baseDigit[d] + "ई";
+num %= 1000;
+}
+
+// सैकड़ा
+if(num >= 100){
+let d = Math.floor(num/100);
+result += baseDigit[d] + "इ";
+num %= 100;
+}
+
+// special (15,10)
+if(special[num]){
+result += special[num];
+num = 0;
+}
+
+// tens direct map
+if(tensMap[num]){
+result += tensMap[num];
+num = 0;
+}
+
+// tens decomposition
+if(num >= 20){
+let t = Math.floor(num/10)*10;
+if(tensMap[t]){
+result += tensMap[t];
+num %= 10;
+}
+}
+
+// ones
+if(num > 0){
+result += baseDigit[num];
+}
+
+typeResult(result);
+}
+
+</script>
+
+
+</body>
+</html>
